@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="ja">
 <head>
@@ -9,27 +10,98 @@
 </head>
 <body>
   <main class="app">
+
     <header class="app-header">
       <img class="app-icon" src="image/notebook.svg" alt="メモ帳">
       <h1>ToDo</h1>
     </header>
 
+    <!-- ToDo追加フォーム -->
     <form id="todo-form" class="todo-form">
+
       <label for="todo-input">やること</label>
       <div class="form-row">
-        <input id="todo-input" type="text" maxlength="100" required>
+        <input
+          id="todo-input"
+          type="text"
+          maxlength="100"
+          placeholder="やることを入力してください"
+          required
+        >
         <button type="submit">追加</button>
       </div>
+
+      <!-- 重要度の選択 -->
+      <div class="form-options">
+
+        <div class="form-group">
+          <label for="todo-priority">重要度</label>
+          <select id="todo-priority">
+            <option value="high">超重要</option>
+            <option value="medium">重要</option>
+            <option value="normal" selected>普通</option>
+          </select>
+        </div>
+
+        <!-- 期限の選択 -->
+        <div class="form-group">
+          <label for="todo-date">期限</label>
+          <input
+            id="todo-date"
+            type="date"
+          >
+        </div>
+
+      </div>
+
     </form>
 
+    <!-- ToDo一覧 -->
     <section class="todo-section" aria-labelledby="todo-heading">
+
       <div class="section-heading">
-        <h2 id="todo-heading">一覧</h2>
+        <h2 id="todo-heading">ToDo一覧</h2>
       </div>
+
+      <!-- 並び替え -->
+      <div class="sort-area">
+        <label for="sort-select">並び替え：</label>
+        <select id="sort-select">
+          <option value="date">期限が早い順</option>
+          <option value="priority">重要度順（赤→黄→緑）</option>
+        </select>
+      </div>
+
+      <!-- 重要度の説明 -->
+      <div class="priority-guide">
+        <span class="priority-item">
+          <span class="priority-dot high"></span>
+          超重要
+        </span>
+
+        <span class="priority-item">
+          <span class="priority-dot medium"></span>
+          重要
+        </span>
+
+        <span class="priority-item">
+          <span class="priority-dot normal"></span>
+          普通
+        </span>
+      </div>
+
       <ul id="todo-list" class="todo-list"></ul>
-      <p id="empty-message" class="empty-message">ToDoはありません。</p>
+
+      <p id="empty-message" class="empty-message">
+        ToDoはありません。
+      </p>
+
     </section>
-    <footer>データはこのブラウザに保存されます。</footer>
+
+    <footer>
+      データはこのブラウザに保存されます。
+    </footer>
+
   </main>
 </body>
 </html>
